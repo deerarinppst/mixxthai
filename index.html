@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>เรียนรู้สระ เอือ</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="game-shell" aria-label="เกมเรียนรู้สระเอือ">
+    <img class="scene-bg" src="./assets/princess-castle-bg.png" alt="">
+    <div class="sparkles" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <button class="round-button" type="button" aria-label="หน้าหลัก">
+        <span class="icon">⌂</span>
+        <span>หน้าหลัก</span>
+      </button>
+
+      <section class="title-banner" aria-label="ชื่อเกม">
+        <div class="gem">♥</div>
+        <h1>เรียนรู้สระ <strong>เอือ</strong></h1>
+        <p>ผจญภัยในอาณาจักรคำไทย</p>
+      </section>
+
+      <div class="score-card" aria-label="คะแนน">
+        <span class="coin">★</span><b id="score">125</b>
+        <span class="diamond">◆</span><b id="gems">8</b>
+      </div>
+
+      <button class="round-button" type="button" id="resetGame" aria-label="ตั้งค่า">
+        <span class="icon">⚙</span>
+        <span>ตั้งค่า</span>
+      </button>
+    </header>
+
+    <div class="lesson-row">
+      <section class="intro-bubble">
+        วันนี้เรามาเรียนรู้<br>
+        สระ <b>เอือ</b> ที่ประสมกับ<br>
+        <b>แม่กง แม่กม แม่เกย</b>
+      </section>
+
+      <section class="vowel-medal" aria-label="สระประจำด่าน">
+        <small>สระ</small>
+        <strong>เอือ</strong>
+      </section>
+    </div>
+
+    <section class="activities">
+      <article class="activity-card match-card">
+        <div class="activity-heading"><span>1</span>จับคู่คำกับภาพ</div>
+        <p>ลากคำที่มี <b>สระเอือ</b> ไปวางในช่องว่างใต้ภาพให้ตรงกัน</p>
+        <div class="match-layout">
+          <div class="picture-grid" id="pictureGrid"></div>
+          <div class="word-bank" id="wordBank"></div>
+        </div>
+      </article>
+
+      <article class="activity-card gate-card">
+        <div class="activity-heading"><span>2</span>แยกคำเข้าประตูเมือง</div>
+        <p>ลากคำไปวางที่ประตู <b>แม่กง แม่กม แม่เกย</b> ให้ถูกต้อง</p>
+        <div class="gate-row" id="gateRow"></div>
+        <div class="sort-bank" id="sortBank"></div>
+      </article>
+    </section>
+
+    <footer class="path-panel">
+      <div class="path-label">เส้นทาง<br><b>นักเรียนเจ้าหญิง</b></div>
+      <div class="level-path" aria-label="ด่านการเรียนรู้">
+        <button class="level active" type="button"><span>★★★</span>1</button>
+        <button class="level active" type="button"><span>★★☆</span>2</button>
+        <button class="level active" type="button"><span>★★☆</span>3</button>
+        <button class="level locked" type="button"><span>☆☆☆</span>4</button>
+        <button class="level locked" type="button"><span>☆☆☆</span>5</button>
+      </div>
+      <div class="reward-box">
+        <div class="crown">♛</div>
+        <span>รางวัล</span>
+        <b>เจ้าหญิงแห่งสระ เอือ</b>
+      </div>
+    </footer>
+
+    <div class="bottom-actions">
+      <button type="button" id="reviewBtn">📖 ทบทวนบทเรียน</button>
+      <button type="button" id="playAgainBtn">🎮 เล่นอีกครั้ง</button>
+    </div>
+
+    <div class="spell-modal" id="spellModal" aria-hidden="true">
+      <div class="spell-card" role="dialog" aria-modal="true" aria-labelledby="spellTitle">
+        <button class="spell-close" type="button" id="spellClose" aria-label="ปิด">×</button>
+        <span class="spell-badge">สะกดคำ</span>
+        <h2 id="spellTitle">เมือง</h2>
+        <div class="spell-formula" id="spellFormula"></div>
+        <p id="spellRead"></p>
+      </div>
+    </div>
+
+    <div class="group-modal" id="groupModal" aria-hidden="true">
+      <div class="group-card" role="dialog" aria-modal="true" aria-labelledby="groupTitle">
+        <button class="spell-close" type="button" id="groupClose" aria-label="ปิด">×</button>
+        <span class="spell-badge">สรุปคำเข้าประตู</span>
+        <h2 id="groupTitle">เก่งมาก!</h2>
+        <div class="group-summary" id="groupSummary"></div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <script src="./game.js"></script>
+</body>
+</html>
